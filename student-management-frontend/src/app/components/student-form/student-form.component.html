@@ -1,0 +1,65 @@
+<div class="card">
+  <h2>{{ isEdit ? 'Edit Student' : 'Add Student' }}</h2>
+
+  @if (errorMessage) { <div class="alert error">{{ errorMessage }}</div> }
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label>First Name *</label>
+        <input formControlName="firstName" type="text" [class.invalid]="isInvalid('firstName')" />
+        @if (isInvalid('firstName')) { <small class="err">First name is required</small> }
+        @if (serverFieldErrors['firstName']) { <small class="err">{{ serverFieldErrors['firstName'] }}</small> }
+      </div>
+
+      <div class="field">
+        <label>Last Name *</label>
+        <input formControlName="lastName" type="text" [class.invalid]="isInvalid('lastName')" />
+        @if (isInvalid('lastName')) { <small class="err">Last name is required</small> }
+      </div>
+
+      <div class="field">
+        <label>Email *</label>
+        <input formControlName="email" type="email" [class.invalid]="isInvalid('email')" />
+        @if (isInvalid('email')) { <small class="err">Enter a valid email</small> }
+        @if (serverFieldErrors['email']) { <small class="err">{{ serverFieldErrors['email'] }}</small> }
+      </div>
+
+      <div class="field">
+        <label>Phone</label>
+        <input formControlName="phone" type="text" placeholder="10 to 15 digits" [class.invalid]="isInvalid('phone')" />
+        @if (isInvalid('phone')) { <small class="err">Phone must be 10 to 15 digits</small> }
+      </div>
+
+      <div class="field">
+        <label>Date of Birth</label>
+        <input formControlName="dateOfBirth" type="date" />
+        @if (serverFieldErrors['dateOfBirth']) { <small class="err">{{ serverFieldErrors['dateOfBirth'] }}</small> }
+      </div>
+
+      <div class="field">
+        <label>Course *</label>
+        <select formControlName="course" [class.invalid]="isInvalid('course')">
+          <option value="">-- Select --</option>
+          @for (c of courses; track c) { <option [value]="c">{{ c }}</option> }
+        </select>
+        @if (isInvalid('course')) { <small class="err">Course is required</small> }
+      </div>
+
+      <div class="field">
+        <label>Department</label>
+        <input formControlName="department" type="text" />
+      </div>
+
+      <div class="field full">
+        <label>Address</label>
+        <textarea formControlName="address" rows="3"></textarea>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button type="submit" class="btn" [disabled]="saving">{{ saving ? 'Saving...' : (isEdit ? 'Update' : 'Save') }}</button>
+      <a routerLink="/students" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
